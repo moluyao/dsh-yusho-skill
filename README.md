@@ -1,4 +1,4 @@
-# 鱼Sho 连接器（dsh-yusho-skill）
+# 鱼Sho 连接器（@yusho/dsh-yusho-connect）
 
 让你电脑上**已经登录**的 Codex、Claude Code、DSH 出现在手机的鱼Sho 里：像好友一样直接和它们说话、派活，进度、要你批准的操作、结果和改动的文件都回到手机上。
 
@@ -22,7 +22,7 @@
 ### 用 DSH 网页版
 
 ```
-dsh plugin --profile web add https://yusho.chat/connect/dsh-yusho-skill.tgz
+dsh plugin --profile web add @yusho/dsh-yusho-connect --registry=https://registry.npmmirror.com
 ```
 
 重启 DSH 网页版，侧栏出现“鱼Sho”，点开就是连接页面。
@@ -30,11 +30,11 @@ dsh plugin --profile web add https://yusho.chat/connect/dsh-yusho-skill.tgz
 ### 自己装
 
 ```
-npm install -g https://yusho.chat/connect/dsh-yusho-skill.tgz --registry=https://registry.npmmirror.com
+npm install -g @yusho/dsh-yusho-connect --registry=https://registry.npmmirror.com
 yusho-connect
 ```
 
-安装包放在鱼Sho 自己的网站上，依赖从国内镜像 npmmirror 下，不用 npm 账号、不用翻墙（海外把 `--registry=https://registry.npmmirror.com` 去掉也行）。要 Node.js 22 或更新。`yusho-connect` 在后台启动连接器，并在浏览器里打开连接页面，二维码、核对指纹、连着的手机、换手机恢复、开机自动运行都在页面上。
+安装包在 npm 上，国内从镜像 npmmirror 下，不用 npm 账号、不用翻墙（海外把 `--registry=https://registry.npmmirror.com` 去掉也行）。要 Node.js 22 或更新。`yusho-connect` 在后台启动连接器，并在浏览器里打开连接页面，二维码、核对指纹、连着的手机、换手机恢复、开机自动运行都在页面上。
 
 | 命令 | 作用 |
 |---|---|
@@ -45,6 +45,23 @@ yusho-connect
 | `yusho-connect pair` | 再连一部手机 |
 
 Codex 的适配器带着一整份 Codex（几百 MB），不放进安装包：第一次让 Codex 干活时自动下载，之后就快了。
+
+### 以前装过旧名字 dsh-yusho-skill 的
+
+0.1.7 起改名叫 `@yusho/dsh-yusho-connect`，放在 npm 上。先把旧的删掉再装新的（配对过的手机、工作目录、设置都在 `~/.yusho-connect`，删包不影响，装上新的照样连着）：
+
+```
+yusho-connect stop
+npm uninstall -g dsh-yusho-skill
+dsh plugin --profile web remove dsh-yusho-skill
+```
+
+（哪种装法装的就跑哪行；没装过的那行报错不用管。）
+
+## 0.1.7
+
+- 改名 `@yusho/dsh-yusho-connect`，发到 npm：`npm install -g @yusho/dsh-yusho-connect`，DSH 里 `dsh plugin --profile web add @yusho/dsh-yusho-connect`。从旧名字换过来见上面。
+- 手机和电脑直连传文件：电脑在别的盘上时，收文件不再报错（跨盘移动）。
 
 ## 0.1.6 修了什么
 

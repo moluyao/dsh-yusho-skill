@@ -7,7 +7,7 @@ description: 帮用户把这台电脑连到手机上的“鱼Sho”App：装上�
 
 你（Agent）要做的：装好鱼Sho 连接器，把它跑起来，打开它的网页。**扫码和核对指纹必须由用户本人做，你不能替他确认。**
 
-鱼Sho 连接器是开源的（MIT，源码 https://github.com/moluyao/dsh-yusho-skill ，安装包放在 yusho.chat）。它在这台电脑后台运行，只听用户扫码配对过的手机，只在自己的工作目录（默认 `~/YushoWork`）里干活，只驱动这台电脑上**已经登录**的 Codex / Claude Code / DSH，不读、不存、不转发任何账号密钥。消息经中继端到端加密。
+鱼Sho 连接器是开源的（MIT，源码 https://github.com/moluyao/dsh-yusho-skill ，安装包在 npm：`@yusho/dsh-yusho-connect`）。它在这台电脑后台运行，只听用户扫码配对过的手机，只在自己的工作目录（默认 `~/YushoWork`）里干活，只驱动这台电脑上**已经登录**的 Codex / Claude Code / DSH，不读、不存、不转发任何账号密钥。消息经中继端到端加密。
 
 ## 1. 先检查
 
@@ -17,10 +17,20 @@ description: 帮用户把这台电脑连到手机上的“鱼Sho”App：装上�
 
 ## 2. 装
 
+先看以前有没有装过旧名字的连接器（`dsh-yusho-skill`，0.1.7 起改名 `@yusho/dsh-yusho-connect`）：`npm ls -g dsh-yusho-skill` 能看到它，或者 DSH 的 profile 里有它，就先删掉（配对、设置都存在 `~/.yusho-connect`，删包不影响）：
+
+```
+yusho-connect stop
+npm uninstall -g dsh-yusho-skill
+dsh plugin --profile web remove dsh-yusho-skill
+```
+
+（只跑对应装法的那行。新旧两个一起装着，DSH 侧栏会出现两个“鱼Sho”。）
+
 用户在用 DSH 网页版（有 `dsh` 命令，而且平时在浏览器里用 DSH）：
 
 ```
-dsh plugin --profile web add https://yusho.chat/connect/dsh-yusho-skill.tgz
+dsh plugin --profile web add @yusho/dsh-yusho-connect --registry=https://registry.npmmirror.com
 ```
 
 装完让用户重启 DSH 网页版，侧栏会多一个“鱼Sho”，点开就是连接页面。然后跳到第 4 步。
@@ -28,10 +38,10 @@ dsh plugin --profile web add https://yusho.chat/connect/dsh-yusho-skill.tgz
 其他情况：
 
 ```
-npm install -g https://yusho.chat/connect/dsh-yusho-skill.tgz --registry=https://registry.npmmirror.com
+npm install -g @yusho/dsh-yusho-connect --registry=https://registry.npmmirror.com
 ```
 
-安装包从鱼Sho 的网站下，依赖从国内镜像下，不需要 npm 账号、不用翻墙。在海外、镜像慢的话，去掉 `--registry=...` 再装一次。
+安装包在 npm 上，从国内镜像下，不需要 npm 账号、不用翻墙。在海外、镜像慢的话，去掉 `--registry=...` 再装一次。
 
 ## 3. 启动
 
